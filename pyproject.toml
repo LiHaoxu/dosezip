@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "dosezip"
+description = "Noise-aware GPU compression for synchrotron and X-ray detector data"
+readme = "README.md"
+requires-python = ">=3.9"
+dependencies = ["numpy>=1.22"]
+dynamic = ["version"]
+
+[project.optional-dependencies]
+gpu = ["cupy-cuda12x>=13"]
+test = ["pytest"]
+
+[project.scripts]
+dosezip = "dosezip.cli:main"
+
+[tool.setuptools]
+packages = ["dosezip", "dosezip.cpu", "dosezip.gpu"]
+
+[tool.setuptools.package-data]
+dosezip = ["tables.npz"]
+"dosezip.gpu" = ["kernels/*"]
+
+[tool.setuptools.dynamic]
+version = { attr = "dosezip.__version__" }
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
