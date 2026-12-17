@@ -10,7 +10,7 @@ GPU compression for synchrotron and X-ray detector data. [中文说明](README.z
 Everything runs on one NVIDIA GPU (CUDA kernels called from Python through CuPy). A NumPy version of every step defines the stream format;
 the tests check that the kernels write exactly the same bytes.
 
-> Research code from an unpublished project, shared for review. Please do not pass it on.
+> Research code from an ongoing project; the paper is not published yet. Comments are welcome: please open an issue.
 
 ## Install
 
